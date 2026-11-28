@@ -1,0 +1,70 @@
+name: release
+
+# A pretend release, to try the factory's release gate. "Production" only prints a line.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      release:
+        description: 'Type "release" to release by hand'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: echo "Staging would be deployed and checked here."
+
+  gate:
+    needs: staging
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    uses: theaiengineers/factory/.github/workflows/release-gate.yml@bac54b044670645c9e8f908aa8ba147c24cd9e73
+    with:
+      factory_ref: bac54b044670645c9e8f908aa8ba147c24cd9e73
+      line: units
+      typed: ${{ inputs.release }}
+
+  production:
+    needs: gate
+    if: needs.gate.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    concurrency:
+      group: release-units
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - run: echo "Production would be deployed here."
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          repository: theaiengineers/factory
+          ref: bac54b044670645c9e8f908aa8ba147c24cd9e73
+          path: .factory
+          persist-credentials: false
+      - name: Install the factory's one dependency
+        run: |
+          python3 -m pip install --require-hashes --only-binary :all: -r .factory/requirements.txt
+      - name: Close the waiting issue, if there is one
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: .factory
+        run: python3 -m factory.release released --line units
+      - name: Say that it did not finish
+        if: failure() || cancelled()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: .factory
+        run: python3 -m factory.release failed --line units

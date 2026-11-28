@@ -40,9 +40,9 @@ jobs:
       pull-requests: write
       statuses: write
       checks: read
-    uses: theaiengineers/factory/.github/workflows/reviewer.yml@961038c950b73472381abbdd92dd35c8139a5634
+    uses: theaiengineers/factory/.github/workflows/reviewer.yml@bac54b044670645c9e8f908aa8ba147c24cd9e73
     with:
-      factory_ref: 961038c950b73472381abbdd92dd35c8139a5634
+      factory_ref: bac54b044670645c9e8f908aa8ba147c24cd9e73
       pr: ${{ inputs.pr }}
       force: ${{ inputs.force || false }}
     secrets:

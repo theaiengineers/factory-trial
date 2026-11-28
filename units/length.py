@@ -9,3 +9,7 @@ def miles_to_km(miles: float) -> float:
 
 def km_to_miles(km: float) -> float:
     return km / KM_PER_MILE
+
+
+def yards_to_metres(yards: float) -> float:
+    return yards * 0.9144

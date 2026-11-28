@@ -11,9 +11,9 @@ class Temperature(unittest.TestCase):
     def test_round_trip(self):
         self.assertAlmostEqual(temperature.f_to_c(temperature.c_to_f(37.5)), 37.5)
 
-    def test_celsius_to_kelvin(self):
-        self.assertAlmostEqual(temperature.c_to_k(0), 273.15)
-        self.assertAlmostEqual(temperature.c_to_k(-273.15), 0)
+    def test_fahrenheit_to_kelvin(self):
+        self.assertAlmostEqual(temperature.f_to_k(32), 273.15)
+        self.assertAlmostEqual(temperature.f_to_k(212), 373.15)
 
 
 if __name__ == "__main__":

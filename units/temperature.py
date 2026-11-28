@@ -13,5 +13,5 @@ def c_to_k(celsius: float) -> float:
     return celsius + 273.15
 
 
-def c_to_k(celsius: float) -> float:
-    return celsius + 273.15
+def f_to_k(fahrenheit: float) -> float:
+    return (fahrenheit - 32) * 5 / 9 + 273.15

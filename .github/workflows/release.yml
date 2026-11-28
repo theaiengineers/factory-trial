@@ -53,10 +53,18 @@ jobs:
           ref: bac54b044670645c9e8f908aa8ba147c24cd9e73
           path: .factory
           persist-credentials: false
-      - run: python3 -m pip install --require-hashes --only-binary :all: -r .factory/requirements.txt
+      - name: Install the factory's one dependency
+        run: |
+          python3 -m pip install --require-hashes --only-binary :all: -r .factory/requirements.txt
       - name: Close the waiting issue, if there is one
         continue-on-error: true
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: .factory
         run: python3 -m factory.release released --line units
+      - name: Say that it did not finish
+        if: failure() || cancelled()
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: .factory
+        run: python3 -m factory.release failed --line units

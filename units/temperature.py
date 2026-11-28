@@ -11,3 +11,7 @@ def f_to_c(fahrenheit: float) -> float:
 
 def c_to_k(celsius: float) -> float:
     return celsius + 273.15
+
+
+def c_to_k(celsius: float) -> float:
+    return celsius + 273.15

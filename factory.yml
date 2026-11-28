@@ -35,3 +35,20 @@ risk:
   - area: workflows
     why: run the tests and the review gate that every change is judged by; a mistake lets an untested or unreviewed change merge
     paths: [.github/workflows/**]
+
+# One pretend release line, to try the factory's release gate (docs/RELEASE.md in the factory). Nothing is released:
+# the "production" job of .github/workflows/release.yml only prints a line.
+lines:
+  - id: units
+    feeds: [units/**]
+    stations:
+      - gate:
+          unattended: true
+          hold_when:
+            - changed: [units/temperature.py]      # stands in for "always waits for a person"
+            - open_action: release-failed
+            - changed_release_path: true
+          release_path: [scripts/**]
+
+people:
+  action_needed: [edd-dawson]

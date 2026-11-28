@@ -26,9 +26,9 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: theaiengineers/factory/.github/workflows/reviewer-health.yml@961038c950b73472381abbdd92dd35c8139a5634
+    uses: theaiengineers/factory/.github/workflows/reviewer-health.yml@bac54b044670645c9e8f908aa8ba147c24cd9e73
     with:
-      factory_ref: 961038c950b73472381abbdd92dd35c8139a5634
+      factory_ref: bac54b044670645c9e8f908aa8ba147c24cd9e73
     secrets:
       claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

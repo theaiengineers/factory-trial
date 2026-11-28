@@ -25,9 +25,9 @@ permissions:
 
 jobs:
   gate:
-    uses: theaiengineers/factory/.github/workflows/review-gate.yml@961038c950b73472381abbdd92dd35c8139a5634
+    uses: theaiengineers/factory/.github/workflows/review-gate.yml@bac54b044670645c9e8f908aa8ba147c24cd9e73
     with:
-      factory_ref: 961038c950b73472381abbdd92dd35c8139a5634
+      factory_ref: bac54b044670645c9e8f908aa8ba147c24cd9e73
       # To try the gate beside a review rule you already enforce, give its status another name:
       # context: independent-review-trial
     # Only if you use the automatic reviewer (v0.3.0 or later): the key its records are signed with.

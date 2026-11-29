@@ -9,3 +9,8 @@ class Length(unittest.TestCase):
 
     def test_round_trip(self):
         self.assertAlmostEqual(length.km_to_miles(length.miles_to_km(3)), 3)
+
+    def test_feet(self):
+        self.assertAlmostEqual(length.feet_to_metres(10), 3.048)
+        self.assertAlmostEqual(length.miles_to_feet(1), 5280)
+

@@ -63,7 +63,7 @@ hoppers:
   - id: bugs
     label: bug
     leftovers: true
-    pick_up: agent               # an agent may start on a bug by itself, when one of this project's people wrote it
+    pick_up: agent               # an agent may start on a bug by itself, when one of this project's people or the factory wrote it
   - id: features
     label: enhancement           # each waits for a person
 

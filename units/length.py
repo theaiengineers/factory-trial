@@ -13,3 +13,5 @@ def km_to_miles(km: float) -> float:
 
 def yards_to_metres(yards: float) -> float:
     return yards * 0.9144
+
+# A note added to try a second merge arriving while a release is being watched.

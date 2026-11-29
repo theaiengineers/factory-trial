@@ -41,6 +41,7 @@ risk:
 lines:
   - id: units
     feeds: [units/**]
+    workflow: release.yml          # so the line's releases appear in the record and the status report
     stations:
       - gate:
           unattended: true

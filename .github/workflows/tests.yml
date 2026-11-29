@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:           # so the factory's builder can start the tests on a change it opened
 
 permissions:
   contents: read

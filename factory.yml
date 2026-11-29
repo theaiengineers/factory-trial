@@ -63,7 +63,13 @@ hoppers:
   - id: bugs
     label: bug
     leftovers: true
+    pick_up: agent               # an agent may start on a bug by itself, when one of this project's people wrote it
   - id: features
-    label: enhancement
+    label: enhancement           # each waits for a person
 
-bin: {}
+bin:
+  label: factory-bin             # where an item goes that could not be built
+
+builder:
+  at_once: 1
+  go: factory-go                 # a person lets one waiting item go ahead

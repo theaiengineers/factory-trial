@@ -29,9 +29,9 @@ jobs:
       contents: read
       issues: write
       actions: read
-    uses: theaiengineers/factory/.github/workflows/release-gate.yml@c1f579574fc781ac69d7671e56591c78d8577a53
+    uses: theaiengineers/factory/.github/workflows/release-gate.yml@4e1e64c43381ce7f310ccf884ba4f23c9c2e59b4
     with:
-      factory_ref: c1f579574fc781ac69d7671e56591c78d8577a53
+      factory_ref: 4e1e64c43381ce7f310ccf884ba4f23c9c2e59b4
       line: units
       typed: ${{ inputs.release }}
 
@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: theaiengineers/factory
-          ref: c1f579574fc781ac69d7671e56591c78d8577a53
+          ref: 4e1e64c43381ce7f310ccf884ba4f23c9c2e59b4
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency
@@ -84,7 +84,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: theaiengineers/factory
-          ref: c1f579574fc781ac69d7671e56591c78d8577a53
+          ref: 4e1e64c43381ce7f310ccf884ba4f23c9c2e59b4
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency

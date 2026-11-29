@@ -1,6 +1,7 @@
 name: release
 
-# A pretend release, to try the factory's release gate. "Production" only prints a line.
+# A pretend release, to try the factory's release gate and its watch afterwards. "Production" only prints a line,
+# and the live system is one word in units/live_state.txt (scripts/live_check.py).
 
 on:
   push:
@@ -28,9 +29,9 @@ jobs:
       contents: read
       issues: write
       actions: read
-    uses: theaiengineers/factory/.github/workflows/release-gate.yml@bac54b044670645c9e8f908aa8ba147c24cd9e73
+    uses: theaiengineers/factory/.github/workflows/release-gate.yml@c1f579574fc781ac69d7671e56591c78d8577a53
     with:
-      factory_ref: bac54b044670645c9e8f908aa8ba147c24cd9e73
+      factory_ref: c1f579574fc781ac69d7671e56591c78d8577a53
       line: units
       typed: ${{ inputs.release }}
 
@@ -50,7 +51,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: theaiengineers/factory
-          ref: bac54b044670645c9e8f908aa8ba147c24cd9e73
+          ref: c1f579574fc781ac69d7671e56591c78d8577a53
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency
@@ -68,3 +69,29 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: .factory
         run: python3 -m factory.release failed --line units
+
+  watch:
+    needs: production
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          repository: theaiengineers/factory
+          ref: c1f579574fc781ac69d7671e56591c78d8577a53
+          path: .factory
+          persist-credentials: false
+      - name: Install the factory's one dependency
+        run: |
+          python3 -m pip install --require-hashes --only-binary :all: -r .factory/requirements.txt
+      - name: Watch the pretend live system for two minutes; undo if it goes wrong
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: .factory
+        run: python3 -m factory.watch --line units --minutes 2 --every 1 --check "python3 scripts/live_check.py" --undo "python3 scripts/undo_release.py"

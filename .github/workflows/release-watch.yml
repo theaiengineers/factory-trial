@@ -1,0 +1,46 @@
+name: release-watch
+
+# The watch after a pretend release, in a workflow of its own (the factory's docs/WATCH.md, "A workflow of its
+# own"): started whenever the release workflow finishes, so that run ends when the release does and the next
+# merge's tests and staging do not queue behind the watch. The watch works out for itself whether the run that
+# has just finished released anything.
+
+on:
+  workflow_run:
+    workflows: ["release"]
+    types: [completed]
+
+concurrency:
+  group: release-watch-${{ github.event.workflow_run.id }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+      actions: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with:
+          repository: theaiengineers/factory
+          ref: fcb7133714f66dad069e85b038bbe839b6250f65
+          path: .factory
+          persist-credentials: false
+      - name: Install the factory's one dependency
+        run: |
+          python3 -m pip install --require-hashes --only-binary :all: -r .factory/requirements.txt
+      - name: Watch the pretend live system for two minutes; undo if it goes wrong
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PYTHONPATH: .factory
+          RELEASE_RUN: ${{ github.event.workflow_run.id }}
+        run: python3 -m factory.watch --line units --release-run "$RELEASE_RUN" --minutes 2 --every 1 --check "python3 scripts/live_check.py" --undo "python3 scripts/undo_release.py"

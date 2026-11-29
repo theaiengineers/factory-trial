@@ -1,7 +1,8 @@
 name: release
 
 # A pretend release, to try the factory's release gate and its watch afterwards. "Production" only prints a line,
-# and the live system is one word in units/live_state.txt (scripts/live_check.py).
+# and the live system is one word in units/live_state.txt (scripts/live_check.py). The watch afterwards runs in a
+# workflow of its own, .github/workflows/release-watch.yml, started when this one finishes.
 
 on:
   push:
@@ -29,9 +30,9 @@ jobs:
       contents: read
       issues: write
       actions: read
-    uses: theaiengineers/factory/.github/workflows/release-gate.yml@4e1e64c43381ce7f310ccf884ba4f23c9c2e59b4
+    uses: theaiengineers/factory/.github/workflows/release-gate.yml@fcb7133714f66dad069e85b038bbe839b6250f65
     with:
-      factory_ref: 4e1e64c43381ce7f310ccf884ba4f23c9c2e59b4
+      factory_ref: fcb7133714f66dad069e85b038bbe839b6250f65
       line: units
       typed: ${{ inputs.release }}
 
@@ -51,7 +52,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: theaiengineers/factory
-          ref: 4e1e64c43381ce7f310ccf884ba4f23c9c2e59b4
+          ref: fcb7133714f66dad069e85b038bbe839b6250f65
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency
@@ -70,28 +71,3 @@ jobs:
           PYTHONPATH: .factory
         run: python3 -m factory.release failed --line units
 
-  watch:
-    needs: production
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    permissions:
-      contents: read
-      issues: write
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
-        with:
-          persist-credentials: false
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
-        with:
-          repository: theaiengineers/factory
-          ref: 4e1e64c43381ce7f310ccf884ba4f23c9c2e59b4
-          path: .factory
-          persist-credentials: false
-      - name: Install the factory's one dependency
-        run: |
-          python3 -m pip install --require-hashes --only-binary :all: -r .factory/requirements.txt
-      - name: Watch the pretend live system for two minutes; undo if it goes wrong
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-          PYTHONPATH: .factory
-        run: python3 -m factory.watch --line units --minutes 2 --every 1 --check "python3 scripts/live_check.py" --undo "python3 scripts/undo_release.py"

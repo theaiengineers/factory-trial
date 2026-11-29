@@ -47,6 +47,7 @@ lines:
           hold_when:
             - changed: [units/temperature.py]      # stands in for "always waits for a person"
             - open_action: release-failed
+            - open_action: watch-failed
             - changed_release_path: true
           release_path: [scripts/**]
 

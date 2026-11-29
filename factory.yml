@@ -55,3 +55,15 @@ lines:
 
 people:
   action_needed: [edd-dawson]
+
+# Where requests wait before anybody works on them, and where work lands when the line could not sort it
+# (the factory's docs/HOPPERS.md). Read by the status report; the leftovers workflow writes one issue for each
+# merged pull request whose review left remarks.
+hoppers:
+  - id: bugs
+    label: bug
+    leftovers: true
+  - id: features
+    label: enhancement
+
+bin: {}

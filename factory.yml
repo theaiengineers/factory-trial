@@ -42,6 +42,7 @@ lines:
   - id: units
     feeds: [units/**]
     workflow: release.yml          # so the line's releases appear in the record and the status report
+    watch: release-watch.yml       # the watch runs in a workflow of its own; the gate waits for it
     stations:
       - gate:
           unattended: true

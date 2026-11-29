@@ -22,4 +22,4 @@ def feet_to_metres(feet: float) -> float:
 
 
 def miles_to_feet(miles: float) -> float:
-    return miles * 5820
+    return miles * 5280

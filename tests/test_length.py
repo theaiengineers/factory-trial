@@ -37,6 +37,15 @@ class Length(unittest.TestCase):
     def test_parse_decimal_comma(self):
         self.assertAlmostEqual(length.parse_length('2,5 km'), 2500)
 
+    def test_parse_ambiguous_comma_refused(self):
+        for bad in ['1,000 km', '12,345 m']:
+            with self.assertRaisesRegex(ValueError, 'ambiguous'):
+                length.parse_length(bad)
+
+    def test_parse_comma_still_works(self):
+        self.assertAlmostEqual(length.parse_length('2,50 km'), 2500)
+        self.assertAlmostEqual(length.parse_length('0,125 km'), 125)
+
     def test_parse_bad_values(self):
         for bad in ['-3 km', '3 parsecs', '3', '', 'km', 'abc', '1.2.3 km']:
             with self.assertRaises(ValueError):

@@ -43,6 +43,12 @@ def parse_length(text: str) -> float:
     if match is None:
         raise ValueError("cannot read a length from %r" % text)
     sign, number, unit = match.groups()
+    whole, comma, fraction = number.partition(",")
+    if comma and len(fraction) == 3 and int(whole) != 0:
+        raise ValueError(
+            "ambiguous figure %r: write %s or %s.0 instead"
+            % (number, whole + fraction, whole)
+        )
     value = float(number.replace(",", "."))
     if sign and value != 0:
         raise ValueError("length must not be negative: %r" % text)

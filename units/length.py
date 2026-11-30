@@ -1,6 +1,7 @@
 """Length conversions."""
 
 KM_PER_MILE = 1.609344
+KM_PER_NAUTICAL_MILE = 1.852
 
 
 def miles_to_km(miles: float) -> float:
@@ -19,6 +20,14 @@ def yards_to_metres(yards: float) -> float:
 
 def feet_to_metres(feet: float) -> float:
     return feet * 0.3048
+
+
+def nautical_miles_to_km(nautical_miles: float) -> float:
+    return nautical_miles * KM_PER_NAUTICAL_MILE
+
+
+def km_to_nautical_miles(km: float) -> float:
+    return km / KM_PER_NAUTICAL_MILE
 
 
 def miles_to_feet(miles: float) -> float:

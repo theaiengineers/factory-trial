@@ -2,7 +2,7 @@
 # What it does, what it may and may not touch, and what it costs:
 #   https://github.com/theaiengineers/factory/blob/main/docs/BUILDER.md
 #
-# Replace 617f45451d0d1823d67b93c0f36e469928882cf6, in BOTH places, with the full 40-character commit id of the factory version you are adopting
+# Replace 345b830dae45cc86c4d5d29bc2dfd32fd1f76349, in BOTH places, with the full 40-character commit id of the factory version you are adopting
 # (v0.25.0 or later). It also needs:
 #   1. In factory.yml: a hopper that says `pick_up: agent` (or a `builder.go` label) and a `bin.label`.
 #   2. The repository setting "Allow GitHub Actions to create and approve pull requests".
@@ -30,9 +30,10 @@ jobs:
       issues: write
       actions: write
       statuses: write
-    uses: theaiengineers/factory/.github/workflows/builder.yml@617f45451d0d1823d67b93c0f36e469928882cf6
+      checks: read
+    uses: theaiengineers/factory/.github/workflows/builder.yml@345b830dae45cc86c4d5d29bc2dfd32fd1f76349
     with:
-      factory_ref: 617f45451d0d1823d67b93c0f36e469928882cf6
+      factory_ref: 345b830dae45cc86c4d5d29bc2dfd32fd1f76349
       item: ${{ inputs.item }}
       start: tests.yml
       start_with_pr: factory-reviewer.yml

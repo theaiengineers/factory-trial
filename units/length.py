@@ -31,4 +31,6 @@ def km_to_nautical_miles(km: float) -> float:
 
 
 def miles_to_feet(miles: float) -> float:
+    if isinstance(miles, str):
+        raise TypeError("miles must be a number, not text")
     return miles * 5280

@@ -43,7 +43,10 @@ lines:
     feeds: [units/**]
     workflow: release.yml          # so the line's releases appear in the record and the status report
     watch: release-watch.yml       # the watch runs in a workflow of its own; the gate waits for it
+    # The line's stations, in order. They are names for what release.yml and release-watch.yml already do: a
+    # trial run, the gate, the release itself, and the watch afterwards. Only the gate has settings.
     stations:
+      - staging
       - gate:
           unattended: true
           hold_when:
@@ -52,6 +55,8 @@ lines:
             - open_action: watch-failed
             - changed_release_path: true
           release_path: [scripts/**]
+      - shipping
+      - evaluate
 
 people:
   action_needed: [edd-dawson]

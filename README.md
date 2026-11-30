@@ -10,4 +10,5 @@ Run the tests: `python3 -m unittest discover -s tests`
 from units import temperature, length
 temperature.c_to_f(20)
 length.miles_to_km(5)
+length.parse_length('2,5 km')  # 2500.0 (metres)
 ```

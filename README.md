@@ -14,3 +14,5 @@ length.parse_length('2,5 km')  # 2500.0 (metres)
 ```
 
 `parse_length` refuses a figure like `'1,000 km'` as ambiguous; write `'1000 km'` or `'1.0 km'`.
+
+This project is also the first to have a hosted factory floor.

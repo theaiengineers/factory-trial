@@ -1,0 +1,11 @@
+"""Mass conversions."""
+
+KG_PER_STONE = 6.35029318
+
+
+def stones_to_kg(stones: float) -> float:
+    return stones * KG_PER_STONE
+
+
+def kg_to_stones(kg: float) -> float:
+    return kg / KG_PER_STONE

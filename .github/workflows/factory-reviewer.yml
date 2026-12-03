@@ -3,7 +3,8 @@
 #   https://github.com/theaiengineers/factory/blob/main/docs/AUTOMATIC_REVIEWER.md
 #
 # Replace the placeholder after `@` and after `factory_ref:` (the same value, in BOTH places) with the full
-# 40-character commit id of the factory version you are adopting: v0.3.0 or later. Use the same one as your gate.
+# 40-character commit id of the factory version you are adopting: one later than v0.76.0, to be started as below.
+# Use the same one as your gate. It starts when starter/factory-pull-request.yml has finished, so copy that too.
 #
 # It also needs three things outside this file:
 #   1. In factory.yml, under the independent-review station:
@@ -18,8 +19,9 @@
 name: factory-reviewer
 
 on:
-  pull_request_target:
-    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_run:
+    workflows: [factory-pull-request]
+    types: [completed]
   # To start a review by hand: of an outside contribution, or again after a check was re-run.
   workflow_dispatch:
     inputs:
@@ -40,9 +42,9 @@ jobs:
       pull-requests: write
       statuses: write
       checks: read
-    uses: theaiengineers/factory/.github/workflows/reviewer.yml@7d2cb4db68dd81020384bc50a14ad19be6e8641d
+    uses: theaiengineers/factory/.github/workflows/reviewer.yml@ee0199576c8498dce7202944ea13c60f1622877e
     with:
-      factory_ref: 7d2cb4db68dd81020384bc50a14ad19be6e8641d
+      factory_ref: ee0199576c8498dce7202944ea13c60f1622877e
       pr: ${{ inputs.pr }}
       force: ${{ inputs.force || false }}
     secrets:

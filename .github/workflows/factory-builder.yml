@@ -31,7 +31,7 @@ jobs:
       actions: write
       statuses: write
       checks: read
-    uses: theaiengineers/factory/.github/workflows/builder.yml@345b830dae45cc86c4d5d29bc2dfd32fd1f76349
+    uses: openfactoryfloor/factory-bridge/.github/workflows/builder.yml@345b830dae45cc86c4d5d29bc2dfd32fd1f76349
     with:
       factory_ref: 345b830dae45cc86c4d5d29bc2dfd32fd1f76349
       item: ${{ inputs.item }}

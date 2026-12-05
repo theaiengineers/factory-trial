@@ -19,7 +19,7 @@ jobs:
   beside:
     if: github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main'
     # v0.87.0: an older version refuses the line's `batch` key
-    uses: theaiengineers/factory/.github/workflows/release-gate-beside.yml@785adec16e1a947fb4b332ea0984af8d6060428f
+    uses: openfactoryfloor/factory-bridge/.github/workflows/release-gate-beside.yml@785adec16e1a947fb4b332ea0984af8d6060428f
     with:
       factory_ref: 785adec16e1a947fb4b332ea0984af8d6060428f
       line: units

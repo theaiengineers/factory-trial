@@ -45,7 +45,7 @@ permissions:
 
 jobs:
   gate:
-    uses: theaiengineers/factory/.github/workflows/review-gate.yml@ee0199576c8498dce7202944ea13c60f1622877e
+    uses: openfactoryfloor/factory-bridge/.github/workflows/review-gate.yml@ee0199576c8498dce7202944ea13c60f1622877e
     with:
       factory_ref: ee0199576c8498dce7202944ea13c60f1622877e
       # To try the gate beside a review rule you already enforce, give its status another name:

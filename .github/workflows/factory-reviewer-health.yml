@@ -26,7 +26,7 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: theaiengineers/factory/.github/workflows/reviewer-health.yml@7d2cb4db68dd81020384bc50a14ad19be6e8641d
+    uses: openfactoryfloor/factory-bridge/.github/workflows/reviewer-health.yml@7d2cb4db68dd81020384bc50a14ad19be6e8641d
     with:
       factory_ref: 7d2cb4db68dd81020384bc50a14ad19be6e8641d
     secrets:

@@ -42,7 +42,7 @@ jobs:
       pull-requests: write
       statuses: write
       checks: read
-    uses: theaiengineers/factory/.github/workflows/reviewer.yml@ee0199576c8498dce7202944ea13c60f1622877e
+    uses: openfactoryfloor/factory-bridge/.github/workflows/reviewer.yml@ee0199576c8498dce7202944ea13c60f1622877e
     with:
       factory_ref: ee0199576c8498dce7202944ea13c60f1622877e
       pr: ${{ inputs.pr }}

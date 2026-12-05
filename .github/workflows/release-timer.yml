@@ -18,7 +18,7 @@ concurrency: { group: factory-release-timer, cancel-in-progress: false }
 jobs:
   timer:
     permissions: { contents: read, actions: write, issues: write }
-    # v0.89.2
-    uses: openfactoryfloor/factory/.github/workflows/release-timer.yml@d6c486c034409092d1bd48f27eda7c0bcd7b6206
+    # v0.91.0
+    uses: openfactoryfloor/factory/.github/workflows/release-timer.yml@ff9f153873adda1e836ec7c1efdce99471d7e669
     with:
-      factory_ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206
+      factory_ref: ff9f153873adda1e836ec7c1efdce99471d7e669

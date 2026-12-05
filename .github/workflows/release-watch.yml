@@ -1,18 +1,19 @@
 name: release-watch
+run-name: watch after release run ${{ inputs.release_run }}      # keep exactly: a watch knows another on the same release by it
 
 # The watch after a pretend release, in a workflow of its own (the factory's docs/WATCH.md, "A workflow of its
-# own"): started whenever the release workflow finishes, so that run ends when the release does and the next
-# merge's tests and staging do not queue behind the watch. The watch works out for itself whether the run that
-# has just finished released anything.
+# own"). The release workflow starts it from its last job, `start-watch`, handing it the release run's id, so every
+# release is watched however it was started (a merge, a person, the batching timer), and the release run ends when
+# the release does. The watch proves from GitHub that the run is the line's newest, recent, finished release, and
+# that no other watch is on it, before it looks at anything.
 
 on:
-  workflow_run:
-    workflows: ["release"]
-    types: [completed]
-
-concurrency:
-  group: release-watch-${{ github.event.workflow_run.id }}
-  cancel-in-progress: false
+  workflow_dispatch:
+    inputs:
+      release_run:
+        description: The id of the release run to watch. The release workflow gives it; for any other run the watch does nothing.
+        required: true
+        type: string
 
 permissions:
   contents: read
@@ -20,19 +21,19 @@ permissions:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25             # was 15; raised by ten, as the guide says: the watch may wait up to ten minutes for the release run to finish
     permissions:
       contents: read
       issues: write
       actions: read
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4. The scripts, from the releasing branch: no `ref:`
         with:
           persist-credentials: false
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: openfactoryfloor/factory
-          ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206   # v0.89.2, the same as release.yml
+          ref: ff9f153873adda1e836ec7c1efdce99471d7e669   # v0.91.0, the same as release.yml
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency
@@ -42,5 +43,5 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PYTHONPATH: .factory
-          RELEASE_RUN: ${{ github.event.workflow_run.id }}
+          RELEASE_RUN: ${{ inputs.release_run }}
         run: python3 -m factory.watch --line units --release-run "$RELEASE_RUN" --minutes 2 --every 1 --check "python3 scripts/live_check.py" --undo "python3 scripts/undo_release.py"

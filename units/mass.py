@@ -9,4 +9,5 @@ def stones_to_kg(stones: float) -> float:
 
 
 def kg_to_stones(kg: float) -> float:
+    """Kilograms to stones."""
     return kg / KG_PER_STONE

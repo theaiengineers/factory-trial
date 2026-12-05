@@ -19,6 +19,6 @@ jobs:
   timer:
     permissions: { contents: read, actions: write, issues: write }
     # v0.87.0
-    uses: openfactoryfloor/factory-bridge/.github/workflows/release-timer.yml@785adec16e1a947fb4b332ea0984af8d6060428f
+    uses: openfactoryfloor/factory/.github/workflows/release-timer.yml@785adec16e1a947fb4b332ea0984af8d6060428f
     with:
       factory_ref: 785adec16e1a947fb4b332ea0984af8d6060428f

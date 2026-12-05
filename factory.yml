@@ -1,6 +1,6 @@
 # Factory file for stage 1: tests, then an independent review.
-# What each key means: https://github.com/theaiengineers/factory/blob/main/spec/factory-file.md
-# How to fill it in:   https://github.com/theaiengineers/factory/blob/main/docs/SETUP.md
+# What each key means: https://github.com/openfactoryfloor/factory/blob/main/spec/factory-file.md
+# How to fill it in:   https://github.com/openfactoryfloor/factory/blob/main/docs/SETUP.md
 
 spec: factory/0.1
 factory: theaiengineers

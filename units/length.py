@@ -1,4 +1,4 @@
-"""Length conversions. (trial)."""
+"""Length conversions."""
 
 import re
 

@@ -1,6 +1,6 @@
 """Mass conversions: stones and kilograms."""
 
-KG_PER_STONE = 6.35029318
+KG_PER_STONE = 6.35029318  # 14 pounds
 
 
 def stones_to_kg(stones: float) -> float:

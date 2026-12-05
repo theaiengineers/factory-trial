@@ -4,6 +4,7 @@ KG_PER_STONE = 6.35029318
 
 
 def stones_to_kg(stones: float) -> float:
+    """Stones to kilograms."""
     return stones * KG_PER_STONE
 
 

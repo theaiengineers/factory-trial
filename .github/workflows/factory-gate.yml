@@ -45,9 +45,9 @@ permissions:
 
 jobs:
   gate:
-    uses: openfactoryfloor/factory/.github/workflows/review-gate.yml@ee0199576c8498dce7202944ea13c60f1622877e
+    uses: openfactoryfloor/factory/.github/workflows/review-gate.yml@d6c486c034409092d1bd48f27eda7c0bcd7b6206
     with:
-      factory_ref: ee0199576c8498dce7202944ea13c60f1622877e
+      factory_ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206
       # To try the gate beside a review rule you already enforce, give its status another name:
       # context: independent-review-trial
     # Only if you use the automatic reviewer (v0.3.0 or later): the key its records are signed with.

@@ -1,0 +1,24 @@
+name: release timer
+
+# The timer for the pretend line's batched releases (the factory's docs/BATCHING.md, "The timer"). Every 30 minutes
+# it works out what waits on each line that batches, and when a batch is due and may start, it starts release.yml
+# with `batch` typed, once. The gate takes that as a merge. Otherwise it sends nothing, and it tells a person in the
+# line's waiting issue when what waits cannot move by itself. It is a workflow of its own, not a schedule on
+# release.yml, so that its runs do not use up the runs the gate looks through for the last release.
+#
+# `workflow_dispatch` is here so the trial can run a tick by hand. Pin the same factory commit as release.yml.
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"            # every 30 minutes, off the hour
+  workflow_dispatch: {}
+
+concurrency: { group: factory-release-timer, cancel-in-progress: false }
+
+jobs:
+  timer:
+    permissions: { contents: read, actions: write, issues: write }
+    # v0.87.0
+    uses: theaiengineers/factory/.github/workflows/release-timer.yml@785adec16e1a947fb4b332ea0984af8d6060428f
+    with:
+      factory_ref: 785adec16e1a947fb4b332ea0984af8d6060428f

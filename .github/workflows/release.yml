@@ -3,6 +3,11 @@ name: release
 # A pretend release, to try the factory's release gate and its watch afterwards. "Production" only prints a line,
 # and the live system is one word in units/live_state.txt (scripts/live_check.py). The watch afterwards runs in a
 # workflow of its own, .github/workflows/release-watch.yml, started when this one finishes.
+#
+# The line batches (the factory's docs/BATCHING.md): the first job, `start`, says whether a release should start
+# now, and .github/workflows/release-timer.yml asks for a batch when one falls due. Every Open Factory Floor pin here
+# (the start, the gate, the checkout in production) and in release-watch.yml, release-beside.yml and
+# release-timer.yml is the same commit, and moves together.
 
 on:
   push:
@@ -10,7 +15,9 @@ on:
   workflow_dispatch:
     inputs:
       release:
-        description: 'Type "release" to release by hand'
+        # `release` is a person's word. `batch` asks for what waits on the line to go now, and the gate takes it as
+        # a merge (the factory's docs/BATCHING.md). An agent types only `batch`.
+        description: 'Type "release" to release by hand, or "batch" to ask for what waits'
         required: false
         default: ''
 
@@ -18,21 +25,38 @@ permissions:
   contents: read
 
 jobs:
+  # Should a release start now? The line batches (`batch:` in factory.yml): a merge releases only when its batch is
+  # due. Only an explicit `false` skips staging or the gate below; production still waits for the gate's go.
+  start:
+    permissions:
+      contents: read
+      actions: read
+    # v0.87.0
+    uses: theaiengineers/factory/.github/workflows/release-start.yml@785adec16e1a947fb4b332ea0984af8d6060428f
+    with:
+      factory_ref: 785adec16e1a947fb4b332ea0984af8d6060428f
+      line: units
+      typed: ${{ inputs.release }}
+
   staging:
+    needs: start
+    if: needs.start.outputs.staging != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - run: echo "Staging would be deployed and checked here."
 
   gate:
-    needs: staging
+    needs: [start, staging]
+    if: needs.start.outputs.release != 'false'
     permissions:
       contents: read
       issues: write
       actions: read
-    uses: theaiengineers/factory/.github/workflows/release-gate.yml@fcb7133714f66dad069e85b038bbe839b6250f65
+    # v0.87.0
+    uses: theaiengineers/factory/.github/workflows/release-gate.yml@785adec16e1a947fb4b332ea0984af8d6060428f
     with:
-      factory_ref: fcb7133714f66dad069e85b038bbe839b6250f65
+      factory_ref: 785adec16e1a947fb4b332ea0984af8d6060428f
       line: units
       typed: ${{ inputs.release }}
 
@@ -52,7 +76,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: theaiengineers/factory
-          ref: fcb7133714f66dad069e85b038bbe839b6250f65
+          ref: 785adec16e1a947fb4b332ea0984af8d6060428f   # v0.87.0, the same as the start and the gate
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency

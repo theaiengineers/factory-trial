@@ -43,6 +43,12 @@ lines:
     feeds: [units/**]
     workflow: release.yml          # so the line's releases appear in the record and the status report
     watch: release-watch.yml       # the watch runs in a workflow of its own; the gate waits for it
+    # Merged changes wait and are released together (the factory's docs/BATCHING.md). Small numbers, so the trial
+    # can show a batch falling due by count (two changes) and by age (within an hour). The first step of
+    # release.yml decides when a release starts; the gate still decides whether it may go without a person.
+    batch:
+      at_most: 2                   # release once two changes wait
+      no_longer_than: 1            # or once the oldest has waited an hour
     # The line's stations, in order. They are names for what release.yml and release-watch.yml already do: a
     # trial run, the gate, the release itself, and the watch afterwards. Only the gate has settings.
     stations:

@@ -31,10 +31,10 @@ jobs:
     permissions:
       contents: read
       actions: read
-    # v0.87.0
-    uses: openfactoryfloor/factory/.github/workflows/release-start.yml@785adec16e1a947fb4b332ea0984af8d6060428f
+    # v0.89.2
+    uses: openfactoryfloor/factory/.github/workflows/release-start.yml@d6c486c034409092d1bd48f27eda7c0bcd7b6206
     with:
-      factory_ref: 785adec16e1a947fb4b332ea0984af8d6060428f
+      factory_ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206
       line: units
       typed: ${{ inputs.release }}
 
@@ -53,10 +53,10 @@ jobs:
       contents: read
       issues: write
       actions: read
-    # v0.87.0
-    uses: openfactoryfloor/factory/.github/workflows/release-gate.yml@785adec16e1a947fb4b332ea0984af8d6060428f
+    # v0.89.2
+    uses: openfactoryfloor/factory/.github/workflows/release-gate.yml@d6c486c034409092d1bd48f27eda7c0bcd7b6206
     with:
-      factory_ref: 785adec16e1a947fb4b332ea0984af8d6060428f
+      factory_ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206
       line: units
       typed: ${{ inputs.release }}
 
@@ -76,7 +76,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: openfactoryfloor/factory
-          ref: 785adec16e1a947fb4b332ea0984af8d6060428f   # v0.87.0, the same as the start and the gate
+          ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206   # v0.89.2, the same as the start and the gate
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency

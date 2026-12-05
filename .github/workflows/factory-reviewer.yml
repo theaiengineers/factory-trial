@@ -1,6 +1,6 @@
 # Starter workflow for the automatic reviewer. Copy it to `.github/workflows/factory-reviewer.yml` in your repository.
 # How to set it up, what it can and cannot do, and what it costs:
-#   https://github.com/theaiengineers/factory/blob/main/docs/AUTOMATIC_REVIEWER.md
+#   https://github.com/openfactoryfloor/factory/blob/main/docs/AUTOMATIC_REVIEWER.md
 #
 # Replace the placeholder after `@` and after `factory_ref:` (the same value, in BOTH places) with the full
 # 40-character commit id of the factory version you are adopting: one later than v0.76.0, to be started as below.
@@ -42,7 +42,7 @@ jobs:
       pull-requests: write
       statuses: write
       checks: read
-    uses: openfactoryfloor/factory-bridge/.github/workflows/reviewer.yml@ee0199576c8498dce7202944ea13c60f1622877e
+    uses: openfactoryfloor/factory/.github/workflows/reviewer.yml@ee0199576c8498dce7202944ea13c60f1622877e
     with:
       factory_ref: ee0199576c8498dce7202944ea13c60f1622877e
       pr: ${{ inputs.pr }}

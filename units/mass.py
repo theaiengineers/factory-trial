@@ -1,4 +1,4 @@
-"""Mass conversions."""
+"""Mass conversions: stones and kilograms."""
 
 KG_PER_STONE = 6.35029318
 

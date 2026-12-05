@@ -2,11 +2,12 @@ name: release
 
 # A pretend release, to try the factory's release gate and its watch afterwards. "Production" only prints a line,
 # and the live system is one word in units/live_state.txt (scripts/live_check.py). The watch afterwards runs in a
-# workflow of its own, .github/workflows/release-watch.yml, started when this one finishes.
+# workflow of its own, .github/workflows/release-watch.yml, which this workflow's last job, `start-watch`, starts on
+# the release it has just made (the factory's docs/WATCH.md, "A workflow of its own"), however the release was started.
 #
 # The line batches (the factory's docs/BATCHING.md): the first job, `start`, says whether a release should start
 # now, and .github/workflows/release-timer.yml asks for a batch when one falls due. Every Open Factory Floor pin here
-# (the start, the gate, the checkout in production) and in release-watch.yml, release-beside.yml and
+# (the start, the gate, the checkout in production, start-watch) and in release-watch.yml, release-beside.yml and
 # release-timer.yml is the same commit, and moves together.
 
 on:
@@ -31,10 +32,10 @@ jobs:
     permissions:
       contents: read
       actions: read
-    # v0.89.2
-    uses: openfactoryfloor/factory/.github/workflows/release-start.yml@d6c486c034409092d1bd48f27eda7c0bcd7b6206
+    # v0.91.0
+    uses: openfactoryfloor/factory/.github/workflows/release-start.yml@ff9f153873adda1e836ec7c1efdce99471d7e669
     with:
-      factory_ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206
+      factory_ref: ff9f153873adda1e836ec7c1efdce99471d7e669
       line: units
       typed: ${{ inputs.release }}
 
@@ -53,10 +54,10 @@ jobs:
       contents: read
       issues: write
       actions: read
-    # v0.89.2
-    uses: openfactoryfloor/factory/.github/workflows/release-gate.yml@d6c486c034409092d1bd48f27eda7c0bcd7b6206
+    # v0.91.0
+    uses: openfactoryfloor/factory/.github/workflows/release-gate.yml@ff9f153873adda1e836ec7c1efdce99471d7e669
     with:
-      factory_ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206
+      factory_ref: ff9f153873adda1e836ec7c1efdce99471d7e669
       line: units
       typed: ${{ inputs.release }}
 
@@ -76,7 +77,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: openfactoryfloor/factory
-          ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206   # v0.89.2, the same as the start and the gate
+          ref: ff9f153873adda1e836ec7c1efdce99471d7e669   # v0.91.0, the same as the start and the gate
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency
@@ -95,3 +96,20 @@ jobs:
           PYTHONPATH: .factory
         run: python3 -m factory.release failed --line units
 
+  # The factory's: starts this release's watch (release-watch.yml), however the release was started (a merge, a
+  # person, the batching timer), and if it cannot, ends the run red and opens the issue that holds the line. Keep the
+  # `if:` exactly as it is: without it GitHub skips this job whenever any earlier job was skipped (here `staging`
+  # can be), even though production succeeded, and the release would go out green and unwatched.
+  start-watch:
+    needs: production
+    if: ${{ !cancelled() && needs.production.result == 'success' }}
+    permissions:
+      actions: write
+      contents: read
+      issues: write
+    # v0.91.0
+    uses: openfactoryfloor/factory/.github/workflows/release-watch-start.yml@ff9f153873adda1e836ec7c1efdce99471d7e669
+    with:
+      factory_ref: ff9f153873adda1e836ec7c1efdce99471d7e669
+      line: units
+      watch: release-watch.yml      # the watch workflow's file name, as `watch:` names it in factory.yml

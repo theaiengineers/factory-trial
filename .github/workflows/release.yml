@@ -112,4 +112,4 @@ jobs:
     with:
       factory_ref: ff9f153873adda1e836ec7c1efdce99471d7e669
       line: units
-      watch: release-watch-missing.yml      # ON PURPOSE, for one trial: a watch that cannot be started must end the release red      # the watch workflow's file name, as `watch:` names it in factory.yml
+      watch: release-watch.yml      # the watch workflow's file name, as `watch:` names it in factory.yml

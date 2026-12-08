@@ -1,0 +1,79 @@
+# Take this repository off the shared factory floor (the hosted Open Factory Floor). docs/agent/README.md says when and how to use it.
+#
+# Copy this file, as it is but for SERVICE_ADDRESS below, into .github/workflows/remove-from-floor.yml on the repository's
+# DEFAULT branch (by a pull request, merged), then run it by hand from that branch: Actions, remove-from-floor, Run workflow.
+# The service only accepts a run on the default branch started by hand (workflow_dispatch), by a push, or by a
+# schedule; never one started by a pull request or a comment.
+#
+# It removes only a project the service itself added for this same repository; nothing the floor kept for it (its
+# history) is deleted. Run it once; there is nothing to schedule.
+#
+# What it does: asks GitHub for this run's identity token, made for the service's /remove address and for nothing
+# else, and sends it there in one request. The token proves which repository is asking; it lasts a few minutes and is
+# good for one use. Nothing secret is stored anywhere, and nothing is needed but this file. No third-party action is
+# used: only curl and jq, which GitHub's ubuntu-latest runners have.
+
+name: remove-from-floor
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write        # to ask GitHub for this run's identity token
+  contents: read
+
+jobs:
+  remove:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      SERVICE_ADDRESS: https://bb7majtivalvqungtpf3zgyjfm0bgruz.lambda-url.eu-west-2.on.aws     # the service's address: https://..., with no / at the end
+      ACTION: remove
+    steps:
+      - name: Take this repository off the floor
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$SERVICE_ADDRESS" in
+            https://REPLACE-WITH-*) echo "Put the service's address in SERVICE_ADDRESS in this workflow first."; exit 1 ;;
+            */) echo "SERVICE_ADDRESS must not end with /."; exit 1 ;;
+            https://?*) ;;
+            *) echo "SERVICE_ADDRESS must start with https://."; exit 1 ;;
+          esac
+          if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ]; then
+            echo "GitHub gave this run no way to ask for an identity token: the workflow needs 'permissions: id-token: write'."; exit 1
+          fi
+          # A token goes to curl only in a header file (curl -H @FILE), never on a command line, where other processes
+          # could read it. The file is made readable by this run's user alone, written by bash's own printf (a builtin:
+          # no process is started with the token), and removed when this step ends, however it ends.
+          umask 077
+          headers="$(mktemp "${RUNNER_TEMP:-/tmp}/floor-headers.XXXXXX")"
+          trap 'rm -f "$headers"' EXIT
+          echo "::add-mask::$ACTIONS_ID_TOKEN_REQUEST_TOKEN"
+          # On 429 or 503 the service says how long to wait (Retry-After); then a NEW token is asked for (a token is
+          # never sent twice), three tries in all. Every other answer is final: the service's sentence says why.
+          for try in 1 2 3; do
+            printf 'Authorization: Bearer %s\n' "$ACTIONS_ID_TOKEN_REQUEST_TOKEN" > "$headers"
+            token=$(curl -sS --fail --get -H @"$headers" \
+                      --data-urlencode "audience=$SERVICE_ADDRESS/$ACTION" "$ACTIONS_ID_TOKEN_REQUEST_URL" | jq -r '.value // empty')
+            if [ -z "$token" ]; then echo "GitHub did not give an identity token."; exit 1; fi
+            echo "::add-mask::$token"
+            printf 'Authorization: Bearer %s\n' "$token" > "$headers"
+            status=$(curl -sS -o answer.json -D answer.headers -w '%{http_code}' --max-time 60 -X POST \
+                       -H @"$headers" "$SERVICE_ADDRESS/$ACTION" || true)
+            : > "$headers"
+            token=""
+            message=$(jq -r '.message // empty' answer.json 2>/dev/null || true)
+            echo "The service answered ${status:-nothing}: ${message:-(no sentence)}"
+            case "$status" in
+              2??) exit 0 ;;
+              429|503|000|"")
+                wait=$(grep -i '^retry-after:' answer.headers 2>/dev/null | head -n 1 | tr -dc '0-9' || true)
+                wait=${wait:-60}
+                if [ "$try" = 3 ]; then echo "Gave up after three tries."; exit 1; fi
+                if [ "$wait" -gt 900 ]; then echo "The service asks for a wait of $wait seconds: run this again after that."; exit 1; fi
+                echo "Trying again in $wait seconds, with a new token (try $((try + 1)) of 3)."
+                sleep "$wait" ;;
+              *) exit 1 ;;
+            esac
+          done

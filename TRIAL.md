@@ -1,4 +1,4 @@
-# Trying the request office (Open Factory Floor v0.127.1)
+# Trying the request office (Open Factory Floor v0.129.0)
 
 This checklist is for the owner. Each step says what to do, where to look, and what "it worked" looks like. Tick a box when you have seen it. Anything that looks different from "it worked" is worth a note.
 
@@ -80,6 +80,29 @@ Before you start: this pull request is merged, the label `request` exists, and t
   - Do: have two different people (or your owner's key and an issue you open by hand in `bugs`) each with work waiting. Leave the first one's built pull request alone, unmerged.
   - Look at: the next builder run.
   - It worked if: the second one's request is built while the first one's pull request still sits there. A pull request that nothing happens on for three hours no longer holds the builder up.
+
+## The next request starts by itself, and a change that no longer fits is rebuilt (v0.128.0 and v0.129.0)
+
+These steps use the **Request page** on the project's factory floor (press **Request**), and need the merger file this pull request adds. The page's words for a request are in brackets.
+
+- [ ] **14. A request sent while the builder is busy starts by itself when the place frees.**
+  - Do: send request X from the Request page. While its change is being built or checked [Being built / Being checked], send request Y.
+  - Look at: Y on the page, then **Actions** once X's review has passed and its tests have passed (or once you merge or close X).
+  - It worked if: Y first says the builder is busy and waits [Asked]. Then, with nothing pressed, a **factory-merger** run shows a short **start** job that ran, and a run named "build item Y" starts.
+
+- [ ] **15. Two requests that touch the same place: the second no longer fits, and is rebuilt by itself.**
+  - Do: send two requests from the Request page that change the same lines, such as "add a test for converting 0 degrees" and "add a test for converting 100 degrees", both at the end of the same test file. Let both be built. Merge the first.
+  - Look at: the second on the Request page, then its pull request, then **Actions**.
+  - It worked if:
+    - the second says [Doesn't fit: it clashes with what was merged since];
+    - its pull request gets a comment "Asked the builder to rebuild this on the latest code (1 of 2)", and a run named "build item N" starts by itself;
+    - while that run goes, the page says the builder is rebuilding it on the latest code;
+    - the pull request gets a comment "Rebuilt on the latest code", and its tests and its review run again on the new version;
+    - it comes back [Ready to merge], and you can merge it.
+
+- [ ] **16. A change that cannot be mended by itself is left to you, and said so.**
+  - Look at: any change that was asked to rebuild twice and still clashes (step 15 again, or a change you push to by hand).
+  - It worked if: it is not asked a third time; the page says a person brings it up to date (GitHub's Update branch or Resolve conflicts); and a commit you pushed to the branch yourself is never replaced.
 
 ## If something goes wrong
 

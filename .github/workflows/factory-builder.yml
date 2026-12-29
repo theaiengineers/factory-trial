@@ -2,18 +2,23 @@
 # What it does, what it may and may not touch, and what it costs:
 #   https://github.com/openfactoryfloor/factory/blob/main/docs/BUILDER.md
 #
-# Replace 345b830dae45cc86c4d5d29bc2dfd32fd1f76349, in BOTH places, with the full 40-character commit id of the factory version you are adopting
-# (v0.25.0 or later). It also needs:
+# Replace the placeholder after `@` and after `factory_ref:` (the same value, in BOTH places) with the full
+# 40-character commit id of the Open Factory Floor version you are adopting (v0.27.0 or later). It also needs:
 #   1. In factory.yml: a hopper that says `pick_up: agent` (or a `builder.go` label) and a `bin.label`.
-#   2. The repository setting "Allow GitHub Actions to create and approve pull requests".
+#   2. An account for the builder to open pull requests as: a repository secret FACTORY_BUILDER_TOKEN (BUILDER.md
+#      says what kind of token). Without it, switch on the repository setting "Allow GitHub Actions to create and
+#      approve pull requests", and expect to approve the tests on every built change by hand.
 #   3. One repository secret for the model: CLAUDE_CODE_OAUTH_TOKEN or ANTHROPIC_API_KEY. Keep the line that matches.
-#   4. `start`: the file names of your test workflows, each with a `workflow_dispatch:` trigger. A pull request
-#      opened by a workflow starts no other workflow by itself, so the builder starts them by name.
+#   4. Only without FACTORY_BUILDER_TOKEN: `start`, the file names of your test workflows, each with a
+#      `workflow_dispatch:` trigger, which the builder then starts by name.
 
 name: factory-builder
+# The run is named by the item it was started for, so that the request door can say a request is being built.
+run-name: ${{ inputs.item && format('build item {0}', inputs.item) || 'build the next item' }}
 
 on:
-  # No schedule on this trial project: each build is started by hand, so it spends nothing unasked.
+  # No schedule on this trial project: each build is started by hand, or by an owner's brief or a send-back, so it
+  # spends nothing unasked.
   workflow_dispatch:
     inputs:
       item:
@@ -31,15 +36,13 @@ jobs:
       actions: write
       statuses: write
       checks: read
-    uses: openfactoryfloor/factory/.github/workflows/builder.yml@345b830dae45cc86c4d5d29bc2dfd32fd1f76349
+    uses: openfactoryfloor/factory/.github/workflows/builder.yml@9875aa629ba207eadf9f7940f7c740264b28d712
     with:
-      factory_ref: 345b830dae45cc86c4d5d29bc2dfd32fd1f76349
+      factory_ref: 9875aa629ba207eadf9f7940f7c740264b28d712
       item: ${{ inputs.item }}
       start: tests.yml
       start_with_pr: factory-reviewer.yml
     secrets:
-      # The account the builder opens pull requests as. With it, a built change's tests and review start by
-      # themselves; without it GitHub holds the tests for a person's approval on every built change.
       builder_token: ${{ secrets.FACTORY_BUILDER_TOKEN }}
       claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

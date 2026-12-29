@@ -1,7 +1,7 @@
 # Starter workflow for stage 1. Copy it to `.github/workflows/factory-gate.yml` in your repository.
 #
 # Replace the placeholder after `@` and after `factory_ref:` (the same value, in BOTH places) with the full
-# 40-character commit id of the factory version you are adopting: one later than v0.76.0. To find the newest one:
+# 40-character commit id of the Open Factory Floor version you are adopting: one later than v0.76.0. To find the newest one:
 #
 #   git ls-remote --tags --sort=-v:refname https://github.com/openfactoryfloor/factory | head -2
 #
@@ -22,19 +22,26 @@ on:
     types: [completed]
   issue_comment:
     types: [created, edited, deleted]
-  # The sweep: every half hour, the open pull requests are judged again (20 commits at a time, every one in turn)
-  # and any status that is wrong is corrected.
+  # (A comment starts it only when it holds, or held, a review record or a lessons check: any other comment starts
+  # nothing and costs nothing. To have the gate look at one pull request again at once, comment `independent-review` on it.)
+  # The sweep: once a day, the open pull requests are judged again (20 commits at a time, every one in turn) and any
+  # status that is wrong is corrected.
   # It puts right a status left standing when a pull request's base branch is changed while its runs are skipped
   # (a skip instruction such as `[skip ci]` in the head commit's message stops factory-pull-request.yml, and so the
-  # gate), and gives a status to a pull request that never got one. It posts nothing and starts nothing else.
+  # gate), a status judged by rules factory.yml has since changed, and gives a status to a pull request that never
+  # got one. It posts nothing and starts nothing else.
   # It runs only from the default branch, and GitHub may start it late; on a public repository it is free, and
   # GitHub turns schedules off after 60 days with no activity in the repository.
-  # Each sweep is one short run. On a private repository those minutes are billed: every half hour is some 1,500
-  # minutes a month. Make it rarer ("11 * * * *" is hourly) or take these two lines out; a private repository can
-  # also stay on pull_request_target, which needs no policy there. Without it, such a status lasts until somebody
-  # comments on the pull request or pushes to it.
+  # MINUTES. On a private repository each sweep is billed as one minute or so: once a day is about 30 a month. Every
+  # half hour ("11,41 * * * *") is about 1,440, hourly ("11 * * * *") about 720: more often puts those cases right
+  # sooner, at that cost. Without the sweep they last until somebody pushes to the pull request or comments
+  # `independent-review` on it. Every cost: docs/COST.md#minutes.
+  # ONCE A DAY MEANS a status green by rules a merge has since changed, by a reviewer who has since lost write access,
+  # or for a base changed while runs were skipped, can stand up to a day (it was half an hour). Merging by itself is
+  # not fooled (the merger judges afresh), but a person pressing merge goes by the green. After changing the rules,
+  # run this by hand, or make the sweep more frequent at the cost above.
   schedule:
-    - cron: "11,41 * * * *"
+    - cron: "11 5 * * *"         # daily, 05:11 UTC
   # To run the sweep by hand: Actions, factory-gate, Run workflow.
   workflow_dispatch:
 
@@ -45,11 +52,14 @@ permissions:
 
 jobs:
   gate:
-    uses: openfactoryfloor/factory/.github/workflows/review-gate.yml@d6c486c034409092d1bd48f27eda7c0bcd7b6206
+    uses: openfactoryfloor/factory/.github/workflows/review-gate.yml@9875aa629ba207eadf9f7940f7c740264b28d712
     with:
-      factory_ref: d6c486c034409092d1bd48f27eda7c0bcd7b6206
+      factory_ref: 9875aa629ba207eadf9f7940f7c740264b28d712
       # To try the gate beside a review rule you already enforce, give its status another name:
       # context: independent-review-trial
-    # Only if you use the automatic reviewer (v0.3.0 or later): the key its records are signed with.
     secrets:
+      # Only if factory.yml names sinks under `events:` (v0.110.0 or later): each run sends the events it made, at once.
+      # Without the secret it does nothing. See docs/EVENTS.md, "Sending events out".
+      events: ${{ secrets.FACTORY_EVENTS }}
+      # Only if you use the automatic reviewer (v0.3.0 or later): the key its records are signed with.
       reviewer_key: ${{ secrets.FACTORY_REVIEWER_KEY }}

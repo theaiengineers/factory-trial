@@ -42,9 +42,9 @@ jobs:
       pull-requests: write
       statuses: write
       checks: read
-    uses: openfactoryfloor/factory/.github/workflows/reviewer.yml@f02651ce04402c775fb245047419ba5b6ce7677b
+    uses: openfactoryfloor/factory/.github/workflows/reviewer.yml@3722d9bafbf74323d632f7d2789799ff02452af8
     with:
-      factory_ref: f02651ce04402c775fb245047419ba5b6ce7677b
+      factory_ref: 3722d9bafbf74323d632f7d2789799ff02452af8
       pr: ${{ inputs.pr }}
       force: ${{ inputs.force || false }}
     secrets:

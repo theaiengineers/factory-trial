@@ -33,7 +33,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: openfactoryfloor/factory
-          ref: f02651ce04402c775fb245047419ba5b6ce7677b   # v0.126.1, the same as release.yml
+          ref: 3722d9bafbf74323d632f7d2789799ff02452af8   # v0.127.1, the same as release.yml
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency

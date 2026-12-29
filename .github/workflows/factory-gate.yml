@@ -52,9 +52,9 @@ permissions:
 
 jobs:
   gate:
-    uses: openfactoryfloor/factory/.github/workflows/review-gate.yml@f02651ce04402c775fb245047419ba5b6ce7677b
+    uses: openfactoryfloor/factory/.github/workflows/review-gate.yml@3722d9bafbf74323d632f7d2789799ff02452af8
     with:
-      factory_ref: f02651ce04402c775fb245047419ba5b6ce7677b
+      factory_ref: 3722d9bafbf74323d632f7d2789799ff02452af8
       # To try the gate beside a review rule you already enforce, give its status another name:
       # context: independent-review-trial
     secrets:

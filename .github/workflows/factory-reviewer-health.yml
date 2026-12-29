@@ -26,9 +26,9 @@ jobs:
     permissions:
       contents: read
       issues: write
-    uses: openfactoryfloor/factory/.github/workflows/reviewer-health.yml@f02651ce04402c775fb245047419ba5b6ce7677b
+    uses: openfactoryfloor/factory/.github/workflows/reviewer-health.yml@3722d9bafbf74323d632f7d2789799ff02452af8
     with:
-      factory_ref: f02651ce04402c775fb245047419ba5b6ce7677b
+      factory_ref: 3722d9bafbf74323d632f7d2789799ff02452af8
     secrets:
       claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

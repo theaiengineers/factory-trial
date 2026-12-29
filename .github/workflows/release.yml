@@ -32,10 +32,10 @@ jobs:
     permissions:
       contents: read
       actions: read
-    # v0.126.0
-    uses: openfactoryfloor/factory/.github/workflows/release-start.yml@9875aa629ba207eadf9f7940f7c740264b28d712
+    # v0.126.1
+    uses: openfactoryfloor/factory/.github/workflows/release-start.yml@f02651ce04402c775fb245047419ba5b6ce7677b
     with:
-      factory_ref: 9875aa629ba207eadf9f7940f7c740264b28d712
+      factory_ref: f02651ce04402c775fb245047419ba5b6ce7677b
       line: units
       typed: ${{ inputs.release }}
 
@@ -54,10 +54,10 @@ jobs:
       contents: read
       issues: write
       actions: read
-    # v0.126.0
-    uses: openfactoryfloor/factory/.github/workflows/release-gate.yml@9875aa629ba207eadf9f7940f7c740264b28d712
+    # v0.126.1
+    uses: openfactoryfloor/factory/.github/workflows/release-gate.yml@f02651ce04402c775fb245047419ba5b6ce7677b
     with:
-      factory_ref: 9875aa629ba207eadf9f7940f7c740264b28d712
+      factory_ref: f02651ce04402c775fb245047419ba5b6ce7677b
       line: units
       typed: ${{ inputs.release }}
 
@@ -77,7 +77,7 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
         with:
           repository: openfactoryfloor/factory
-          ref: 9875aa629ba207eadf9f7940f7c740264b28d712   # v0.126.0, the same as the start and the gate
+          ref: f02651ce04402c775fb245047419ba5b6ce7677b   # v0.126.1, the same as the start and the gate
           path: .factory
           persist-credentials: false
       - name: Install the factory's one dependency
@@ -107,9 +107,9 @@ jobs:
       actions: write
       contents: read
       issues: write
-    # v0.126.0
-    uses: openfactoryfloor/factory/.github/workflows/release-watch-start.yml@9875aa629ba207eadf9f7940f7c740264b28d712
+    # v0.126.1
+    uses: openfactoryfloor/factory/.github/workflows/release-watch-start.yml@f02651ce04402c775fb245047419ba5b6ce7677b
     with:
-      factory_ref: 9875aa629ba207eadf9f7940f7c740264b28d712
+      factory_ref: f02651ce04402c775fb245047419ba5b6ce7677b
       line: units
       watch: release-watch.yml      # the watch workflow's file name, as `watch:` names it in factory.yml

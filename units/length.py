@@ -24,6 +24,10 @@ def feet_to_metres(feet: float) -> float:
     return feet * 0.3048
 
 
+def furlongs_to_metres(furlongs: float) -> float:
+    return furlongs * 201.168
+
+
 def nautical_miles_to_km(nautical_miles: float) -> float:
     return nautical_miles * KM_PER_NAUTICAL_MILE
 

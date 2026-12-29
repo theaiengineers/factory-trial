@@ -22,9 +22,9 @@ jobs:
       contents: read
       issues: write
       pull-requests: read
-    uses: openfactoryfloor/factory/.github/workflows/hopper-review.yml@3722d9bafbf74323d632f7d2789799ff02452af8
+    uses: openfactoryfloor/factory/.github/workflows/hopper-review.yml@3ce654f255845db86aaca2df8fab3c33a0bd0d19
     with:
-      factory_ref: 3722d9bafbf74323d632f7d2789799ff02452af8
+      factory_ref: 3ce654f255845db86aaca2df8fab3c33a0bd0d19
     secrets:
       claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
       anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}

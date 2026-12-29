@@ -18,6 +18,9 @@ class Length(unittest.TestCase):
         self.assertAlmostEqual(length.feet_to_metres(10), 3.048)
         self.assertAlmostEqual(length.miles_to_feet(1), 5280)
 
+    def test_yards(self):
+        self.assertAlmostEqual(length.yards_to_metres(10), 9.144)
+
     def test_miles_to_feet_rejects_text(self):
         with self.assertRaises(TypeError):
             length.miles_to_feet('3')

@@ -104,7 +104,7 @@ These steps use the **Request page** on the project's factory floor (press **Req
   - Look at: any change that was asked to rebuild twice and still clashes (step 15 again, or a change you push to by hand).
   - It worked if: it is not asked a third time; the page says a person brings it up to date (GitHub's Update branch or Resolve conflicts); and a commit you pushed to the branch yourself is never replaced.
 
-## The builder checks its own change before opening it (v0.134.0)
+## The builder checks its own change before opening it (v0.136.1)
 
 `factory.yml` now declares `builder.check`: the project's own tests (`python3 -m unittest discover -s tests`, three minutes at most), run on each built change before its pull request is opened, in a job of its own that holds nothing. A check that fails gives the builder up to two more tries in the same run. These steps use the **Request page**; its words are in brackets. Each takes one builder run of a few minutes: watch it under **Actions**, **factory-builder**.
 
@@ -129,6 +129,8 @@ These steps use the **Request page** on the project's factory floor (press **Req
     - the page's row says [Its own check still fails:] with its last three lines;
     - the project's own tests and the review then judge it as they judge anything.
   - A check that could not be run at all says "could not be run" in both places, and starts no further build.
+
+From v0.136.1, a built change's description opens with "The model ran nothing itself. If the factory checked its work, the result is below.", and after a mended build the later attempt's words come under "Then, after its own check failed, it says it changed:".
 
 ## If something goes wrong
 

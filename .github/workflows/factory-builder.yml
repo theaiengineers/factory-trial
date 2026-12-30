@@ -36,9 +36,9 @@ jobs:
       actions: write
       statuses: write
       checks: read
-    uses: openfactoryfloor/factory/.github/workflows/builder.yml@d955946a6fe5502f8ace654fc9b2a9944abfdb21
+    uses: openfactoryfloor/factory/.github/workflows/builder.yml@3673418940874e17658556a0f976a2fe20141ddf
     with:
-      factory_ref: d955946a6fe5502f8ace654fc9b2a9944abfdb21
+      factory_ref: 3673418940874e17658556a0f976a2fe20141ddf
       item: ${{ inputs.item }}
       start: tests.yml
       start_with_pr: factory-reviewer.yml

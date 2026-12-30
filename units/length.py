@@ -24,6 +24,12 @@ def feet_to_metres(feet: float) -> float:
     return feet * 0.3048
 
 
+def feet_to_inches(feet: float) -> float:
+    if isinstance(feet, str):
+        raise TypeError("feet must be a number, not text")
+    return feet * 12
+
+
 def furlongs_to_metres(furlongs: float) -> float:
     return furlongs * 201.168
 

@@ -78,6 +78,12 @@ def parse_length(text: str) -> float:
     raise ValueError("unknown unit %r in %r" % (unit, text))
 
 
+def inches_to_cm(inches: float) -> float:
+    if isinstance(inches, str):
+        raise TypeError("inches must be a number, not text")
+    return inches * 2.54
+
+
 def miles_to_feet(miles: float) -> float:
     if isinstance(miles, str):
         raise TypeError("miles must be a number, not text")

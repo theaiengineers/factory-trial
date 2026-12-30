@@ -104,6 +104,32 @@ These steps use the **Request page** on the project's factory floor (press **Req
   - Look at: any change that was asked to rebuild twice and still clashes (step 15 again, or a change you push to by hand).
   - It worked if: it is not asked a third time; the page says a person brings it up to date (GitHub's Update branch or Resolve conflicts); and a commit you pushed to the branch yourself is never replaced.
 
+## The builder checks its own change before opening it (v0.134.0)
+
+`factory.yml` now declares `builder.check`: the project's own tests (`python3 -m unittest discover -s tests`, three minutes at most), run on each built change before its pull request is opened, in a job of its own that holds nothing. A check that fails gives the builder up to two more tries in the same run. These steps use the **Request page**; its words are in brackets. Each takes one builder run of a few minutes: watch it under **Actions**, **factory-builder**.
+
+- [ ] **17. A first build that fails its own check is mended before anyone sees it.**
+  - Do: send the request "Add a function feet_to_inches to units/length.py" from the Request page. Say nothing about refusing text: `tests/test_inches.py` (added with this step, skipped until the function exists) expects text to be refused, as `miles_to_feet` does.
+  - Look at: the builder's run under **Actions**, then the pull request, then the request on the page.
+  - It worked if:
+    - the run shows `build`, then `check1` failed, then `build2`, then `check2` passed, then `record`, and `build3` and `check3` were skipped;
+    - the pull request's description says "Its own check passed before it was opened (`python3 -m unittest discover -s tests`)";
+    - its own tests workflow passes too;
+    - the page's row says [Its own check passed before it was opened.].
+  - If `check1` passed instead, the first build already refused text, and step 17 has proved what step 18 proves. Try the request again with another unit, or note that the model got it right first time.
+
+- [ ] **18. A change that passes first time is opened at once.**
+  - Do: send the request "Add a function inches_to_cm to units/length.py, with a test".
+  - It worked if: the run shows `build`, `check1` passed, and `record`, with every later build and check skipped; and the pull request and the page say what step 17 shows they say.
+
+- [ ] **19. (If it happens.) A change that still fails after its tries is opened, and marked.**
+  - When a change's check still fails after `build3`, it is opened all the same.
+  - It worked if:
+    - the description says "Its own check still fails (`python3 -m unittest discover -s tests`)" with its last lines quoted;
+    - the page's row says [Its own check still fails:] with its last three lines;
+    - the project's own tests and the review then judge it as they judge anything.
+  - A check that could not be run at all says "could not be run" in both places, and starts no further build.
+
 ## If something goes wrong
 
 Write down the step's number, what you saw, and the link to the issue, pull request or run. The builder's runs, and the status report, say why something waits.

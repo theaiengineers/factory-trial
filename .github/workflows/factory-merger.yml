@@ -1,4 +1,4 @@
-# The factory's merger, from starter/factory-merger.yml at v0.129.0 (docs/MERGING.md, and docs/BUILDER.md, "When a
+# The factory's merger, from starter/factory-merger.yml at v0.134.0 (docs/MERGING.md, and docs/BUILDER.md, "When a
 # place comes free" and "When a built change no longer fits").
 #
 # ON THIS PROJECT a person merges everything: factory.yml sets no `merge_by_itself`, so this merges nothing, sets no
@@ -43,9 +43,9 @@ jobs:
       issues: write
       checks: read
       statuses: read
-    uses: openfactoryfloor/factory/.github/workflows/merger.yml@3ce654f255845db86aaca2df8fab3c33a0bd0d19
+    uses: openfactoryfloor/factory/.github/workflows/merger.yml@d955946a6fe5502f8ace654fc9b2a9944abfdb21
     with:
-      factory_ref: 3ce654f255845db86aaca2df8fab3c33a0bd0d19
+      factory_ref: d955946a6fe5502f8ace654fc9b2a9944abfdb21
       pr: ${{ inputs.pr }}
       sweep: ${{ github.event_name == 'schedule' }}
 

@@ -18,10 +18,10 @@ permissions:
 jobs:
   beside:
     if: github.event.workflow_run.event == 'push' && github.event.workflow_run.head_branch == 'main'
-    # v0.134.0 (0.87.0 or later: an older version refuses the line's `batch` key)
-    uses: openfactoryfloor/factory/.github/workflows/release-gate-beside.yml@d955946a6fe5502f8ace654fc9b2a9944abfdb21
+    # v0.136.1 (0.87.0 or later: an older version refuses the line's `batch` key)
+    uses: openfactoryfloor/factory/.github/workflows/release-gate-beside.yml@3673418940874e17658556a0f976a2fe20141ddf
     with:
-      factory_ref: d955946a6fe5502f8ace654fc9b2a9944abfdb21
+      factory_ref: 3673418940874e17658556a0f976a2fe20141ddf
       line: units
       run_id: ${{ github.event.workflow_run.id }}
       release_job: "production"

@@ -22,6 +22,15 @@ class Length(unittest.TestCase):
         self.assertAlmostEqual(length.furlongs_to_metres(1), 201.168)
         self.assertAlmostEqual(length.furlongs_to_metres(8), 1609.344)
 
+    def test_inches_to_cm(self):
+        self.assertAlmostEqual(length.inches_to_cm(1), 2.54)
+        self.assertAlmostEqual(length.inches_to_cm(10), 25.4)
+        self.assertAlmostEqual(length.inches_to_cm(0), 0)
+
+    def test_inches_to_cm_rejects_text(self):
+        with self.assertRaises(TypeError):
+            length.inches_to_cm('3')
+
     def test_miles_to_feet_rejects_text(self):
         with self.assertRaises(TypeError):
             length.miles_to_feet('3')

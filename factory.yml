@@ -87,3 +87,10 @@ bin:
 builder:
   at_once: 1
   go: factory-go                 # a person lets one waiting item go ahead
+  # The change's own check, before its pull request is opened (the factory's docs/BUILDER.md, "Its own check, before
+  # the pull request", v0.134.0). The project's tests need nothing installed, so there is no `setup`. They run in a
+  # job that holds nothing, as another user, with the network cut. A failing check gives the builder up to two more
+  # tries in the same run.
+  check:
+    run: python3 -m unittest discover -s tests
+    minutes: 3

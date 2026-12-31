@@ -14,15 +14,13 @@ intake:
     uses: checks
     require: [tests]
 
-  # The independent review. A change that touches only these paths needs no review.
-  # Start narrow. Every path you add here is a path nobody has to look at.
+  # The independent review: every change, Markdown too. A .md file can carry instructions that agents follow.
+  # Every path you add to skip_when_only is a path nobody has to look at.
   - station: qa
     uses: independent-review
     standard: docs/REVIEW_STANDARD.md
-    skip_when_only: ["**/*.md"]
-    never_skip: ["**/AGENTS.md"]
-    # This repository's own rules decide the level of each change (factory v0.8.0 or later). The lists here are kept
-    # for anything still on an earlier version.
+    skip_when_only: []
+    # This repository's own rules decide the level of each change (factory v0.8.0 or later), and they skip nothing.
     judge:
       run: scripts/factory_judge.py
     automatic:

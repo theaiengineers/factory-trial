@@ -12,7 +12,9 @@ class Judge(unittest.TestCase):
         return judge.classify([f])["review"]
 
     def test_levels(self):
-        self.assertEqual(self.level(filename="README.md"), "none")
+        for prose in ("README.md", "AGENTS.md", "docs/REVIEW_STANDARD.md"):      # Markdown is reviewed like anything else
+            self.assertEqual(self.level(filename=prose, patch="+x"), "code", prose)
+        self.assertEqual(judge.classify([])["review"], "none")
         self.assertEqual(self.level(filename="units/length.py", patch="+x"), "code")
         self.assertEqual(self.level(filename=".github/workflows/tests.yml", patch="+x"), "high")
         self.assertEqual(self.level(filename="tests/test_length.py", patch="+    def test_new(self):"), "code")
@@ -23,7 +25,7 @@ class Judge(unittest.TestCase):
     def test_a_rename_is_judged_under_both_names(self):
         for new, old, want in ((".github/workflows/tests.md", ".github/workflows/tests.yml", "high"), ("ci/tests.yml", ".github/workflows/tests.yml", "high"),
                                ("tests/test_length.md", "tests/test_length.py", "high"), ("old/test_length.py", "tests/test_length.py", "high"),
-                               ("units/length.md", "units/length.py", "code"), ("docs/b.md", "docs/a.md", "none")):
+                               ("units/length.md", "units/length.py", "code"), ("docs/b.md", "docs/a.md", "code")):
             self.assertEqual(self.level(filename=new, previous_filename=old, status="renamed", patch=""), want, (new, old))
 
     def test_it_runs_as_the_gate_runs_it(self):

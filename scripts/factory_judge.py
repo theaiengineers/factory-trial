@@ -3,9 +3,9 @@
 It reads one JSON object on standard input and prints one. Everything in the input is text to examine: nothing in it
 is ever run.
 
-    none   only prose changed
+    none   nothing changed
     high   a workflow changed, or a test was removed (a path cannot say that: it is in the diff)
-    code   anything else
+    code   anything else, Markdown too: a .md file can carry instructions that agents follow
 """
 import json
 import re
@@ -17,11 +17,9 @@ REMOVED_TEST = re.compile(r"^-\s*(?:async\s+)?def test_\w+", re.MULTILINE)
 def classify(files):
     reasons, code = [], []
     for f in files:
-        # A renamed file is judged under both its names: moving a workflow or a test away, or calling it prose,
-        # changes the place it left.
+        # A renamed file is judged under both its names: moving a workflow or a test away, whatever it is
+        # called now, changes the place it left.
         names = [n for n in (f.get("filename"), f.get("previous_filename")) if isinstance(n, str) and n]
-        if names and all(n.endswith(".md") for n in names):
-            continue
         code.append(f.get("filename") or names[0])
         for name in names:
             if name.startswith(".github/workflows/"):

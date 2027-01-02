@@ -18,3 +18,5 @@ length.parse_length('2,5 km')  # 2500.0 (metres)
 This project is also the first to have a hosted factory floor.
 
 This is a test.
+
+This is a test 2.
